@@ -4,11 +4,37 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:LearnMAUI"
-    Title="LearnMAUI">
+    Title="LearnMAUI"
+    Shell.FlyoutBehavior="Flyout">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
-
+    <FlyoutItem FlyoutDisplayOptions="AsMultipleItems">
+        <Tab Title="Первое приложение">
+            <ShellContent
+                ContentTemplate="{DataTemplate local:MainPage}"
+                Route="MainPage" />
+        </Tab>
+    </FlyoutItem>
+    <FlyoutItem Title="Контейнеры компановки">
+        <Tab>
+            <ShellContent
+                 Title="StackLayout"
+                 ContentTemplate="{DataTemplate local:Views.ContainerStackLayout}" />
+            <ShellContent
+                 Title="HorizontalStackLayout"
+                 ContentTemplate="{DataTemplate local:Views.ContainerHorizontalStackLayout}" />
+            <ShellContent
+                 Title="VerticalStackLayout"
+                 ContentTemplate="{DataTemplate local:Views.ContainerVerticalStackLayout}" />
+            <ShellContent
+                 Title="FlexLayout"
+                 ContentTemplate="{DataTemplate local:Views.ContainerFlexLayout}" />
+            <ShellContent
+                 Title="AbsoluteLayout"
+                 ContentTemplate="{DataTemplate local:Views.ContainerAbsoluteLayout}" />
+            <ShellContent
+                 Title="Grid"
+                 ContentTemplate="{DataTemplate local:Views.ContainerGrid}" />
+        </Tab>
+        
+    </FlyoutItem>
 </Shell>
